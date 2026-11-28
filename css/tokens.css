@@ -1,0 +1,111 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-surface: #13071D;
+  --md-sys-color-surface-container-low: #1D0D2B;
+  --md-sys-color-surface-container: #271338;
+  --md-sys-color-surface-container-high: #341A4B;
+  --md-sys-color-surface-container-highest: #442461;
+
+  --md-sys-color-primary: #D5A6FF;
+  --md-sys-color-on-primary: #2B084D;
+  --md-sys-color-primary-container: #4F2478;
+  --md-sys-color-on-primary-container: #F2DCFF;
+
+  --md-sys-color-tertiary: #FF9EC7;
+  --md-sys-color-on-tertiary: #3E0722;
+  --md-sys-color-tertiary-container: #631C40;
+  --md-sys-color-on-tertiary-container: #FFD9E7;
+
+  --md-sys-color-on-surface: #F5EBFF;
+  --md-sys-color-on-surface-variant: #CEBBD9;
+  --md-sys-color-outline-variant: #4D3563;
+
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-error-container: #631B26;
+  --md-sys-color-on-error-container: #FFDAD6;
+
+  --md-sys-color-inverse-surface: #F2E5FF;
+  --md-sys-color-inverse-on-surface: #251335;
+  --md-sys-color-inverse-primary: #7B40B0;
+
+  --md-sys-color-scrim: rgba(9, 2, 16, 0.72);
+  --md-sys-shadow-fab: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --md-sys-shadow-sheet: 0 -14px 44px rgba(0, 0, 0, 0.56);
+
+  --tag-estudos-bg: #45236E;
+  --tag-estudos-fg: #EBD8FF;
+  --tag-trabalho-bg: #1B3B5A;
+  --tag-trabalho-fg: #CBEBFF;
+  --tag-pessoal-bg: #184231;
+  --tag-pessoal-fg: #C5F7DC;
+  --tag-urgente-bg: #611B3F;
+  --tag-urgente-fg: #FFD1E4;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --md-sys-color-surface: #EFE1FF;
+  --md-sys-color-surface-container-low: #F8F1FF;
+  --md-sys-color-surface-container: #FFFFFF;
+  --md-sys-color-surface-container-high: #E4D0FA;
+  --md-sys-color-surface-container-highest: #D5B8F5;
+
+  --md-sys-color-primary: #4B197C;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #DEC2FF;
+  --md-sys-color-on-primary-container: #2B084D;
+
+  --md-sys-color-tertiary: #C43B7C;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #FFD6E8;
+  --md-sys-color-on-tertiary-container: #470827;
+
+  --md-sys-color-on-surface: #1A082B;
+  --md-sys-color-on-surface-variant: #573E70;
+  --md-sys-color-outline-variant: #CEB5E8;
+
+  --md-sys-color-error: #B3261E;
+  --md-sys-color-error-container: #FFDAD6;
+  --md-sys-color-on-error-container: #410E0B;
+
+  --md-sys-color-inverse-surface: #2B084D;
+  --md-sys-color-inverse-on-surface: #F7EEFF;
+  --md-sys-color-inverse-primary: #D5A6FF;
+
+  --md-sys-color-scrim: rgba(26, 8, 43, 0.42);
+  --md-sys-shadow-fab: 0 12px 28px rgba(75, 25, 124, 0.28);
+  --md-sys-shadow-sheet: 0 -10px 36px rgba(43, 8, 77, 0.16);
+
+  --tag-estudos-bg: #E7D2FF;
+  --tag-estudos-fg: #451673;
+  --tag-trabalho-bg: #D4EEFF;
+  --tag-trabalho-fg: #084D75;
+  --tag-pessoal-bg: #D2F5E0;
+  --tag-pessoal-fg: #135733;
+  --tag-urgente-bg: #FFD5E6;
+  --tag-urgente-fg: #8C154F;
+}
+
+:root {
+  --font-timer: 'Barlow Condensed', sans-serif;
+  --font-editorial: 'Barlow Condensed', sans-serif;
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  --radius-card: 24px;
+  --radius-sheet: 28px;
+  --radius-squircle: 24px;
+  --radius-input: 18px;
+  --radius-pill: 9999px;
+
+  --ease-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --duration-fast: 200ms;
+  --duration-medium: 320ms;
+  --duration-slow: 460ms;
+}

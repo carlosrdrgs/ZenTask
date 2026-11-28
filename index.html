@@ -1,1 +1,358 @@
-v1
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#13071D" id="meta-theme-color">
+  <meta name="description" content="ZenTask — Temporizador Pomodoro expressivo e lista de tarefas modular em Material 3 Expressive.">
+  <title>ZenTask — Pomodoro &amp; Tarefas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23271338'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23D5A6FF'/%3E%3Cpath d='M32 20v13l9 5' stroke='%232B084D' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,500;0,600;0,700;1,600;1,700&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="shape-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <clipPath id="shape-clover" clipPathUnits="objectBoundingBox">
+        <path d="M 0.50,0.08 C 0.62,0.00 0.80,0.04 0.88,0.12 C 0.96,0.20 1.00,0.38 0.92,0.50 C 1.00,0.62 0.96,0.80 0.88,0.88 C 0.80,0.96 0.62,1.00 0.50,0.92 C 0.38,1.00 0.20,0.96 0.12,0.88 C 0.04,0.80 0.00,0.62 0.08,0.50 C 0.00,0.38 0.04,0.20 0.12,0.12 C 0.20,0.04 0.38,0.00 0.50,0.08 Z" />
+      </clipPath>
+      <clipPath id="shape-pebble" clipPathUnits="objectBoundingBox">
+        <path d="M 0.64,0.04 C 0.88,0.04 0.98,0.24 0.95,0.48 C 0.92,0.72 0.72,0.96 0.42,0.96 C 0.16,0.96 0.03,0.78 0.06,0.54 C 0.09,0.32 0.34,0.04 0.64,0.04 Z" />
+      </clipPath>
+      <clipPath id="shape-gem" clipPathUnits="objectBoundingBox">
+        <path d="M 0.50,0.02 C 0.70,0.02 0.98,0.30 0.98,0.50 C 0.98,0.70 0.70,0.98 0.50,0.98 C 0.30,0.98 0.02,0.70 0.02,0.50 C 0.02,0.30 0.30,0.02 0.50,0.02 Z" />
+      </clipPath>
+      <clipPath id="shape-burst" clipPathUnits="objectBoundingBox">
+        <path d="M 0.50,0.02 C 0.57,0.02 0.61,0.10 0.67,0.12 C 0.73,0.14 0.81,0.11 0.85,0.15 C 0.89,0.19 0.86,0.27 0.88,0.33 C 0.90,0.39 0.98,0.43 0.98,0.50 C 0.98,0.57 0.90,0.61 0.88,0.67 C 0.86,0.73 0.89,0.81 0.85,0.85 C 0.81,0.89 0.73,0.86 0.67,0.88 C 0.61,0.90 0.57,0.98 0.50,0.98 C 0.43,0.98 0.39,0.90 0.33,0.88 C 0.27,0.86 0.19,0.89 0.15,0.85 C 0.11,0.81 0.14,0.73 0.12,0.67 C 0.10,0.61 0.02,0.57 0.02,0.50 C 0.02,0.43 0.10,0.39 0.12,0.33 C 0.14,0.27 0.11,0.19 0.15,0.15 C 0.19,0.11 0.27,0.14 0.33,0.12 C 0.39,0.10 0.43,0.02 0.50,0.02 Z" />
+      </clipPath>
+      <clipPath id="shape-arch" clipPathUnits="objectBoundingBox">
+        <path d="M 0.50,0.03 C 0.79,0.03 0.97,0.22 0.97,0.50 L 0.97,0.78 C 0.97,0.91 0.88,0.97 0.76,0.97 L 0.24,0.97 C 0.12,0.97 0.03,0.91 0.03,0.78 L 0.03,0.50 C 0.03,0.22 0.21,0.03 0.50,0.03 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <h1 class="brand-title">ZenTask</h1>
+      </div>
+      <div class="top-actions" role="toolbar" aria-label="Ações rápidas">
+        <button id="btn-speak-tasks" class="icon-btn" type="button" aria-label="Ouvir tarefas pendentes" title="Ouvir pendentes">
+          <span class="material-symbols-rounded" aria-hidden="true">volume_up</span>
+        </button>
+        <button id="btn-open-summary" class="icon-btn" type="button" aria-label="Resumo e configurações" title="Resumo e configurações">
+          <span class="material-symbols-rounded" aria-hidden="true">bar_chart</span>
+        </button>
+        <button id="btn-toggle-theme" class="icon-btn" type="button" aria-label="Alternar tema" title="Alternar tema">
+          <span id="theme-icon" class="material-symbols-rounded" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-flow">
+      <section id="hero-timer" class="hero-card" aria-label="Temporizador Pomodoro">
+        <div class="mode-pills" role="tablist" aria-label="Modos do temporizador">
+          <button class="mode-pill is-active" type="button" role="tab" aria-selected="true" data-mode="focus">Foco 25m</button>
+          <button class="mode-pill" type="button" role="tab" aria-selected="false" data-mode="short">Pausa 5m</button>
+          <button class="mode-pill" type="button" role="tab" aria-selected="false" data-mode="long">Longa 15m</button>
+          <button class="mode-pill" type="button" role="tab" aria-selected="false" data-mode="demo">Demo 10s</button>
+        </div>
+
+        <div class="timer-stage">
+          <div class="scallop-anchor" aria-hidden="true">
+            <svg class="scallop-svg" viewBox="0 0 240 240">
+              <path class="scallop-shape" d="M 230 120 C 230 127.5, 214.6 137.6, 212.7 144.8 C 210.8 152, 219.1 168.5, 215.3 175 C 211.5 181.5, 193.2 182.6, 187.9 187.9 C 182.6 193.2, 181.5 211.5, 175 215.3 C 168.5 219.1, 152 210.8, 144.8 212.7 C 137.6 214.6, 127.5 230, 120 230 C 112.5 230, 102.4 214.6, 95.2 212.7 C 88 210.8, 71.5 219.1, 65 215.3 C 58.5 211.5, 57.4 193.2, 52.1 187.9 C 46.8 182.6, 28.5 181.5, 24.7 175 C 20.9 168.5, 29.2 152, 27.3 144.8 C 25.4 137.6, 10 127.5, 10 120 C 10 112.5, 25.4 102.4, 27.3 95.2 C 29.2 88, 20.9 71.5, 24.7 65 C 28.5 58.5, 46.8 57.4, 52.1 52.1 C 57.4 46.8, 58.5 28.5, 65 24.7 C 71.5 20.9, 88 29.2, 95.2 27.3 C 102.4 25.4, 112.5 10, 120 10 C 127.5 10, 137.6 25.4, 144.8 27.3 C 152 29.2, 168.5 20.9, 175 24.7 C 181.5 28.5, 182.6 46.8, 187.9 52.1 C 193.2 57.4, 211.5 58.5, 215.3 65 C 219.1 71.5, 210.8 88, 212.7 95.2 C 214.6 102.4, 230 112.5, 230 120 Z" />
+            </svg>
+          </div>
+
+          <div class="timer-eyebrow">
+            <span id="timer-phase-label" class="timer-phase">Foco</span>
+            <span id="wakelock-badge" class="wakelock-badge" hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">bolt</span>
+              <span>Tela ativa</span>
+            </span>
+          </div>
+
+          <time id="timer-display" class="timer-digits">25:00</time>
+
+          <div id="timer-progress-track" class="timer-progress" role="progressbar" aria-label="Progresso do ciclo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="timer-progress-fill" class="timer-progress-fill"></div>
+          </div>
+
+          <button id="focused-task-pill" class="focus-pill" type="button" aria-label="Abrir tarefa em foco">
+            <span id="focused-task-text">🎯 Selecione uma tarefa</span>
+          </button>
+        </div>
+
+        <div class="timer-controls">
+          <button id="btn-timer-reset" class="ctrl-btn" type="button" aria-label="Reiniciar temporizador" title="Reiniciar">
+            <span class="material-symbols-rounded" aria-hidden="true">restart_alt</span>
+          </button>
+          <button id="btn-timer-toggle" class="ctrl-btn-primary" type="button" aria-label="Iniciar temporizador" title="Iniciar">
+            <span id="timer-toggle-icon" class="material-symbols-rounded is-filled" aria-hidden="true">play_arrow</span>
+          </button>
+          <button id="btn-zen-mode" class="ctrl-btn" type="button" aria-label="Modo Zen em tela cheia" title="Modo Zen">
+            <span id="zen-mode-icon" class="material-symbols-rounded" aria-hidden="true">fullscreen</span>
+          </button>
+        </div>
+
+        <section id="zen-checklist" class="zen-checklist" aria-label="Subtarefas da tarefa em foco" hidden>
+          <div class="zen-checklist-head">
+            <h3 id="zen-task-title" class="zen-task-title">Checklist do foco</h3>
+            <span id="zen-subtask-progress" class="count-pill">0/0</span>
+          </div>
+          <ul id="zen-subtask-list" class="zen-subtask-list"></ul>
+        </section>
+      </section>
+
+      <section class="tasks-section" aria-label="Lista de tarefas">
+        <div class="tasks-header">
+          <div class="tasks-title-group">
+            <h2 class="section-title">Tarefas</h2>
+            <span id="pending-counter" class="count-pill">0 pendentes</span>
+          </div>
+          <button id="btn-toggle-search" class="icon-btn" type="button" aria-label="Buscar tarefas" aria-expanded="false" title="Buscar">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          </button>
+        </div>
+
+        <div id="search-bar" class="search-bar" hidden>
+          <span class="material-symbols-rounded search-icon" aria-hidden="true">search</span>
+          <input id="search-input" class="search-input" type="search" placeholder="Buscar tarefas, notas ou tags..." autocomplete="off">
+          <button id="btn-clear-search" class="icon-btn-sm" type="button" aria-label="Limpar busca" hidden>
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="filter-chips" class="filter-chips" role="tablist" aria-label="Filtrar tarefas">
+          <button class="filter-chip is-selected" type="button" role="tab" aria-selected="true" data-filter="Todas">Todas</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="Pendentes">Pendentes</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="Estudos">Estudos</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="Trabalho">Trabalho</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="Pessoal">Pessoal</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="Urgente">Urgente</button>
+          <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="Concluídas">Concluídas</button>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-shape shape-clover" aria-hidden="true">
+            <span class="empty-emoji">✨</span>
+          </span>
+          <p id="empty-state-title" class="empty-title">Nenhuma tarefa por aqui</p>
+          <p id="empty-state-sub" class="empty-sub">Toque no botão + para adicionar uma nova tarefa.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button id="fab-new-task" class="fab-squircle" type="button" aria-label="Nova tarefa" title="Nova tarefa">
+    <span class="material-symbols-rounded" aria-hidden="true">add</span>
+  </button>
+
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+
+  <section id="sheet-task" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-task-heading" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-header">
+      <h2 id="sheet-task-heading" class="sheet-title">Nova tarefa</h2>
+      <button class="icon-btn tonal subtle-tonal" type="button" data-close-sheet aria-label="Fechar">
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="task-form" class="sheet-body" novalidate>
+      <div class="field-group">
+        <label class="field-label" for="task-title-input">Título e ícone</label>
+        <div class="title-row">
+          <input id="task-emoji-input" class="emoji-input" type="text" maxlength="4" value="🎯" aria-label="Emoji da tarefa">
+          <input id="task-title-input" class="text-input" type="text" placeholder="Ex.: Revisar arquitetura do projeto" required maxlength="120">
+        </div>
+        <div id="emoji-presets" class="emoji-presets" role="group" aria-label="Emojis rápidos">
+          <button type="button" class="emoji-chip" data-emoji="🎯">🎯</button>
+          <button type="button" class="emoji-chip" data-emoji="📚">📚</button>
+          <button type="button" class="emoji-chip" data-emoji="💻">💻</button>
+          <button type="button" class="emoji-chip" data-emoji="🎨">🎨</button>
+          <button type="button" class="emoji-chip" data-emoji="⚡">⚡</button>
+          <button type="button" class="emoji-chip" data-emoji="🧠">🧠</button>
+          <button type="button" class="emoji-chip" data-emoji="📝">📝</button>
+          <button type="button" class="emoji-chip" data-emoji="🌿">🌿</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Categoria</span>
+        <div id="tag-selector" class="pill-selector" role="radiogroup" aria-label="Categoria">
+          <button type="button" class="choice-pill is-selected" data-tag="Estudos">Estudos</button>
+          <button type="button" class="choice-pill" data-tag="Trabalho">Trabalho</button>
+          <button type="button" class="choice-pill" data-tag="Pessoal">Pessoal</button>
+          <button type="button" class="choice-pill" data-tag="Urgente">Urgente</button>
+        </div>
+      </div>
+
+      <div class="field-split">
+        <div class="field-group">
+          <span class="field-label">Prioridade</span>
+          <div id="priority-selector" class="pill-selector compact" role="radiogroup" aria-label="Prioridade">
+            <button type="button" class="choice-pill" data-priority="baixa">Baixa</button>
+            <button type="button" class="choice-pill is-selected" data-priority="media">Média</button>
+            <button type="button" class="choice-pill" data-priority="alta">Alta</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Meta de Pomodoros</span>
+          <div class="stepper" role="group" aria-label="Meta de Pomodoros">
+            <button id="btn-pomo-dec" class="stepper-btn" type="button" aria-label="Diminuir meta">
+              <span class="material-symbols-rounded" aria-hidden="true">remove</span>
+            </button>
+            <span id="pomo-goal-value" class="stepper-value">2 🍅</span>
+            <button id="btn-pomo-inc" class="stepper-btn" type="button" aria-label="Aumentar meta">
+              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="task-notes-input">Anotações</label>
+        <textarea id="task-notes-input" class="textarea-input" rows="3" placeholder="Links, contexto ou critérios de conclusão..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Subtarefas</span>
+        <ul id="sheet-subtask-list" class="sheet-subtask-list"></ul>
+        <div class="subtask-adder">
+          <input id="subtask-new-input" class="text-input" type="text" placeholder="Adicionar subtarefa..." maxlength="100">
+          <button id="btn-add-subtask" class="tonal-btn icon-only" type="button" aria-label="Adicionar subtarefa">
+            <span class="material-symbols-rounded" aria-hidden="true">add</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="sheet-edit-extras" class="sheet-extras" hidden>
+        <button id="btn-copy-task" class="tonal-btn" type="button">
+          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+          <span>Copiar tarefa</span>
+        </button>
+        <button id="btn-delete-task" class="danger-btn" type="button">
+          <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+          <span>Excluir</span>
+        </button>
+      </div>
+
+      <div class="sheet-footer">
+        <button id="btn-save-task" class="primary-btn full-width" type="submit">Criar tarefa</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="sheet-summary" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-summary-heading" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-header">
+      <h2 id="sheet-summary-heading" class="sheet-title">Resumo &amp; Preferências</h2>
+      <button class="icon-btn tonal subtle-tonal" type="button" data-close-sheet aria-label="Fechar">
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="sheet-body">
+      <div class="metrics-grid">
+        <article class="metric-card metric-primary">
+          <span class="metric-shape shape-clover" aria-hidden="true"></span>
+          <span class="metric-value" id="metric-tasks">0</span>
+          <span class="metric-label">Concluídas</span>
+        </article>
+        <article class="metric-card metric-tertiary">
+          <span class="metric-shape shape-burst" aria-hidden="true"></span>
+          <span class="metric-value" id="metric-pomodoros">0</span>
+          <span class="metric-label">Pomodoros</span>
+        </article>
+        <article class="metric-card metric-surface">
+          <span class="metric-shape shape-pebble" aria-hidden="true"></span>
+          <span class="metric-value" id="metric-minutes">0m</span>
+          <span class="metric-label">Focados</span>
+        </article>
+      </div>
+
+      <div class="sheet-section">
+        <span class="field-label">Relatório diário (Markdown)</span>
+        <pre id="markdown-preview" class="markdown-preview"></pre>
+        <div class="action-row">
+          <button id="btn-share-summary" class="primary-btn" type="button">
+            <span class="material-symbols-rounded" aria-hidden="true">share</span>
+            <span>Compartilhar resumo</span>
+          </button>
+          <button id="btn-copy-summary" class="tonal-btn" type="button">
+            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+            <span>Copiar resumo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet-section">
+        <span class="field-label">Backup e importação</span>
+        <div class="action-row">
+          <button id="btn-export-json" class="tonal-btn" type="button">
+            <span class="material-symbols-rounded" aria-hidden="true">download</span>
+            <span>Exportar .json</span>
+          </button>
+          <button id="btn-import-file" class="tonal-btn" type="button">
+            <span class="material-symbols-rounded" aria-hidden="true">upload_file</span>
+            <span>Importar .json / .txt</span>
+          </button>
+          <input id="file-import-input" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+        </div>
+      </div>
+
+      <div class="sheet-section">
+        <span class="field-label">Preferências</span>
+        <div class="prefs-list">
+          <label class="pref-row" for="pref-sound">
+            <div class="pref-info">
+              <span class="pref-name">Sons sintetizados</span>
+              <span class="pref-desc">Feedback sonoro via Web Audio API</span>
+            </div>
+            <input id="pref-sound" class="m3-switch" type="checkbox">
+          </label>
+          <label class="pref-row" for="pref-voice">
+            <div class="pref-info">
+              <span class="pref-name">Avisos por voz</span>
+              <span class="pref-desc">Anuncia fim de ciclos em pt-BR</span>
+            </div>
+            <input id="pref-voice" class="m3-switch" type="checkbox">
+          </label>
+          <label class="pref-row" for="pref-vibration">
+            <div class="pref-info">
+              <span class="pref-name">Vibração</span>
+              <span class="pref-desc">Feedback tátil ao concluir etapas</span>
+            </div>
+            <input id="pref-vibration" class="m3-switch" type="checkbox">
+          </label>
+          <label class="pref-row" for="pref-wakelock">
+            <div class="pref-info">
+              <span class="pref-name">Manter tela ativa</span>
+              <span class="pref-desc">Usa Screen Wake Lock durante o foco</span>
+            </div>
+            <input id="pref-wakelock" class="m3-switch" type="checkbox">
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="snackbar-host" aria-live="polite" aria-atomic="true">
+    <div id="snackbar" class="snackbar" role="status" hidden>
+      <span id="snackbar-message" class="snackbar-message"></span>
+      <button id="snackbar-action" class="snackbar-action" type="button" hidden></button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
